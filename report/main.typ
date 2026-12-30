@@ -51,3 +51,8 @@
 #include "chapters/06-experimental-design.typ"
 #include "chapters/07-results.typ"
 #include "chapters/08-conclusions.typ"
+
+#counter(heading).update(0)
+#set heading(numbering: "A.1", supplement: [Appendix])
+
+#include "chapters/appendix-a.typ"
