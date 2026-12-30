@@ -5,10 +5,10 @@
 
 using namespace omnetpp;
 
+// Relay without delay between the GroundStation and every Terminal
 class Satellite : public cSimpleModule
 {
   protected:
-    virtual void initialize() override;
     virtual void handleMessage(cMessage *msg) override;
 };
 

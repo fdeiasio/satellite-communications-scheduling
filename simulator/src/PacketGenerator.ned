@@ -1,11 +1,11 @@
 package satellite;
 
-// Generates the packets destined to one terminal.
+// Generates the packets destined to one Terminal
 simple PacketGenerator
 {
     parameters:
-        double meanInterarrivalTime @unit(s);    // exponential distribution
-        int minPacketSize @unit(B);              // uniform distribution, extremes included
+        double meanInterarrivalTime @unit(s);    // Exponential distribution
+        int minPacketSize @unit(B);              // Uniform distribution, extremes included
         int maxPacketSize @unit(B);
 
         @signal[packetSize](type=long);

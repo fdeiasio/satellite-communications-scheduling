@@ -1,4 +1,4 @@
-// Coding rates, from the lowest to the highest.
+// Coding rates, from the lowest to the highest
 enum CodingRate
 {
     CR_L3 = 0;
@@ -10,7 +10,7 @@ enum CodingRate
     CR_H3 = 6;
 }
 
-// Coding rate, from a Terminal to the Ground Station, every slot.
+// Coding rate, from a Terminal to the GroundStation, every slot
 message CodingRateReport
 {
     int terminalId;

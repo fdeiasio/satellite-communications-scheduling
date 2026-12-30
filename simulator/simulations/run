@@ -1,4 +1,4 @@
 #!/bin/sh
 cd `dirname $0`
 ../src/satellite -n .:../src $*
-# for shared lib, use: opp_run -l ../src/satellite -n .:../src $*
+# For shared lib, use: opp_run -l ../src/satellite -n .:../src $*

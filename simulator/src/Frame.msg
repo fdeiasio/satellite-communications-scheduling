@@ -1,13 +1,13 @@
 import CodingRateReport;
 
-// What a Terminal needs to know about a packet it receives.
+// What a Terminal needs to know about a packet it receives
 struct PacketInfo
 {
     int size;
     simtime_t arrivalTime;
 }
 
-// A block serves one terminal only, at the coding rate it reported.
+// A Block serves one Terminal only, at the coding rate it reported
 class Block
 {
     int terminalId;
@@ -15,8 +15,8 @@ class Block
     PacketInfo packets[];
 }
 
-// Frame, from the Ground Station to the Terminal, every slot.
+// Frame, from the GroundStation to every Terminal, every slot
 packet Frame
 {
-    Block blocks[];         // only the blocks in use, at most M
+    Block blocks[];         // Only the blocks in use
 }
