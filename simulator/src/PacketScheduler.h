@@ -15,7 +15,7 @@ class PacketScheduler : public cSimpleModule
   private:
     // Bytes in a frame at each coding rate, from CR_L3 to CR_H3
     static constexpr int FRAME_BYTES[] = {904, 1356, 1808, 2260, 2712, 3164, 3616};
-    static const int NO_REPORT = -1;
+    static constexpr int NO_REPORT = -1;
 
     int numTerminals;
     int numBlocks;
