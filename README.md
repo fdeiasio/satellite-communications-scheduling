@@ -7,6 +7,7 @@ See [specs.pdf](docs/specs.pdf) for the full assignment.
 ## Project structure
 
 - `docs/`: assignment and project plan
-- `src/`: simulation modules
-- `simulations/`: network topology and configuration
+- `simulator/`: OMNeT++ project, to be opened from this folder in the IDE
+  - `src/`: simulation modules
+  - `simulations/`: network topology and configuration
 - `report/`: Typst report
