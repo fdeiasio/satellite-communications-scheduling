@@ -49,6 +49,7 @@ results/
 # Generated IDE metadata (.project, .cproject, .oppbuildspec and .ned* are versioned)
 /simulator/.metadata/
 /simulator/.settings/language.settings.xml
+/simulator/.settings/org.eclipse.core.resources.prefs
 *.launch.bak
 
 # Editors, debuggers and OS files
