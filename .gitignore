@@ -57,6 +57,7 @@ results/
 .vscode/
 .idea/
 .cache/
+.settings/
 compile_commands.json
 *~
 *.swp
