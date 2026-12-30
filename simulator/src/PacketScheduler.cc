@@ -1,5 +1,6 @@
 #include "PacketScheduler.h"
 #include <algorithm>
+#include <string>
 
 Define_Module(PacketScheduler);
 
@@ -15,6 +16,16 @@ void PacketScheduler::initialize()
 
     queueLengthSignal = registerSignal("queueLength");
     emit(queueLengthSignal, queueLength);
+
+    // Register one queue-length signal per Terminal (needed for per-terminal stability in the binomial scenario)
+    terminalQueueLengthSignals.resize(numTerminals);
+    cProperty *statisticTemplate = getProperties()->get("statisticTemplate", "terminalQueueLength");
+    for (int i = 0; i < numTerminals; i++) {
+        std::string name = "terminalQueueLength-" + std::to_string(i);
+        terminalQueueLengthSignals[i] = registerSignal(name.c_str());
+        getEnvir()->addResultRecorders(this, terminalQueueLengthSignals[i], name.c_str(), statisticTemplate);
+        emit(terminalQueueLengthSignals[i], 0L);
+    }
 }
 
 void PacketScheduler::handleMessage(cMessage *msg)
@@ -30,9 +41,11 @@ void PacketScheduler::receivePacket(DataPacket *packet)
     if (packet->getByteLength() > getBlockCapacity(CR_H3))
         throw cRuntimeError("A packet of %d bytes can never be sent with %d blocks", (int)packet->getByteLength(), numBlocks);
 
-    queues[packet->getTerminalId()].push(packet);
+    int terminalId = packet->getTerminalId();
+    queues[terminalId].push(packet);
     queueLength++;
     emit(queueLengthSignal, queueLength);
+    emit(terminalQueueLengthSignals[terminalId], (long)queues[terminalId].size());
 }
 
 void PacketScheduler::receiveReport(CodingRateReport *report)
@@ -86,6 +99,7 @@ std::vector<int> PacketScheduler::sortTerminals()
 void PacketScheduler::serveTerminal(int terminalId, Frame *frame)
 {
     std::queue<DataPacket *>& queue = queues[terminalId];
+    size_t initialSize = queue.size();
     int blockCapacity = getBlockCapacity(codingRates[terminalId]);
     size_t firstBlock = frame->getBlocksArraySize();
     std::vector<int> freeBytes;    // One value for each block of this Terminal
@@ -121,6 +135,9 @@ void PacketScheduler::serveTerminal(int terminalId, Frame *frame)
         queueLength--;
         delete packet;
     }
+
+    if (queue.size() != initialSize)
+        emit(terminalQueueLengthSignals[terminalId], (long)queue.size());
 }
 
 int PacketScheduler::getBlockCapacity(int codingRate) const

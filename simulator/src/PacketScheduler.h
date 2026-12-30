@@ -26,6 +26,7 @@ class PacketScheduler : public cSimpleModule
     long queueLength = 0;                            // Packets in all the queues
 
     simsignal_t queueLengthSignal;
+    std::vector<simsignal_t> terminalQueueLengthSignals;    // Per-terminal queue length (for binomial CR analysis)
 
     void receivePacket(DataPacket *packet);
     void receiveReport(CodingRateReport *report);

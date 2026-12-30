@@ -12,6 +12,7 @@ void Terminal::initialize()
     codingRateSignal = registerSignal("codingRate");
     responseTimeSignal = registerSignal("responseTime");
     receivedBytesSignal = registerSignal("receivedBytes");
+    receivedBlocksSignal = registerSignal("receivedBlocks");   
 
     slotTimer = new cMessage("slotTimer");
     scheduleAfter(slotDuration, slotTimer);
@@ -46,17 +47,22 @@ void Terminal::sendCodingRateReport()
 
 void Terminal::receiveFrame(const Frame *frame)
 {
+    long blocksCount = 0;
+
     for (size_t i = 0; i < frame->getBlocksArraySize(); i++) {
         const Block& block = frame->getBlocks(i);
         if (block.getTerminalId() != getIndex())
             continue;    // Block for another Terminal
 
+        blocksCount++;
         for (size_t j = 0; j < block.getPacketsArraySize(); j++) {
             const PacketInfo& packet = block.getPackets(j);
             emit(responseTimeSignal, simTime() - packet.arrivalTime);
             emit(receivedBytesSignal, packet.size);
         }
     }
+
+    emit(receivedBlocksSignal, blocksCount);
 }
 
 Terminal::~Terminal()

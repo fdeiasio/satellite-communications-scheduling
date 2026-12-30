@@ -7,7 +7,9 @@ simple PacketScheduler
         int numBlocks;    // Blocks in a Frame
 
         @signal[queueLength](type=long);
+        @signal[terminalQueueLength-*](type=long);    // Per-terminal queue length (for binomial CR analysis)
         @statistic[queueLength](title="packets in all the queues"; record=timeavg,max,vector?);
+        @statisticTemplate[terminalQueueLength](title="packets in terminal queue"; record=timeavg,max,vector?);
 
     gates:
         input fromSatellite;

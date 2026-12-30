@@ -15,6 +15,7 @@ class Terminal : public cSimpleModule
     simsignal_t codingRateSignal;
     simsignal_t responseTimeSignal;
     simsignal_t receivedBytesSignal;
+    simsignal_t receivedBlocksSignal;    // Per-terminal block allocation (fairness in binomial scenario)
 
     void sendCodingRateReport();
     void receiveFrame(const Frame *frame);

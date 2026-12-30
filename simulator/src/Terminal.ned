@@ -10,9 +10,11 @@ simple Terminal
         @signal[codingRate](type=long);
         @signal[responseTime](type=simtime_t);
         @signal[receivedBytes](type=long);
+        @signal[receivedBlocks](type=long);    
         @statistic[codingRate](title="reported coding rate"; record=count,mean,histogram);
         @statistic[responseTime](title="packet response time"; unit=s; record=count,mean,max,vector?);
         @statistic[receivedBytes](title="bytes received"; unit=B; record=sum);
+        @statistic[receivedBlocks](title="blocks received per slot"; record=sum,mean); 
 
     gates:
         input in;
