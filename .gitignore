@@ -38,6 +38,7 @@ results/
 *.sca
 *.vec
 *.vci
+*.anf
 *.elog
 *.rt
 *.log
