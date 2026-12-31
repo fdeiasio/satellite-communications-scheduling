@@ -2,8 +2,7 @@
 
 == Overview
 
-We model a communication system having $N$ terminals exchanging packets with a 
-Ground Station (GS) through a satellite, which broadcasts the frames sent by the GS to all terminals and forwards the terminals' packets to the GS. The GS has one dedicated FIFO queue for each terminal holding outgoing packets, as seen in @fig:system-overview. 
+We model a communication system in which $N$ terminals receive packets from a Ground Station (GS) through a satellite. The satellite acts as a simple relay node: it broadcasts the frames sent by the GS to all the terminals, and forwards the coding rates reported by the terminals to the GS. The GS has one dedicated FIFO queue for each terminal, holding the packets destined to it, as seen in @fig:system-overview.
 
 #figure(
   include "../figures/system-overview.typ",
@@ -14,23 +13,19 @@ Packet sizes are uniformly distributed, while the distribution of the packets' i
 
 == Transmission
 
-During each time slot, whose duration is fixed at 80ms, the following happens:
-1. Each terminal randomly selects a coding rate from the set of ones available and sends a packet to the GS with this information;
+During each time slot, whose duration is fixed at 80 ms, the following happens:
+1. Each terminal randomly selects a coding rate (CR) from the set of ones available and reports it to the GS;
 2. The GS creates a frame by scheduling packets in the FIFO queues and sends it to the terminals.
 
 == Scheduling
 
-A frame is composed of $M$ blocks. A block can be owned by one and only one terminal, but a terminal can own multiple blocks. A packet cannot be split among blocks. A block can hold multiple packets as long as the sum of their sizes des not exceed the block's size, which is determined by the coding rate of its owner according to the following table:
+A frame is composed of $M$ blocks. A block can be owned by one and only one terminal, but a terminal can own multiple blocks. A packet cannot be split among blocks. A block can hold multiple packets as long as the sum of their sizes does not exceed the block's size, which is determined by the coding rate of its owner according to the following table:
 
 #figure(
-  table(
-    columns: 8,
-    align: center,
-    stroke: 0.5pt,
-    [*CR*], [L3], [L2], [L1], [R], [H1], [H2], [H3],
-    [*Bytes*], $904 \/ M$, $1356 \/ M$, $1808 \/ M$, $2260 \/ M$, $2712 \/ M$, $3164 \/ M$, $3616 \/ M$,
-  ),
+  include "../tables/block-size.typ",
   caption: [Block size for each coding rate (CR)],
 ) <tab:block-size>
 
-Whenever a terminal's packets are being scheduled, the GS tries to empty its queue before proceeding to the next one; if a packet cannot be scheduled in the current time slot it waits in the queue. The terminals with higher coding rate have priority over the others, ties are broken randomly.
+The coding rates are listed in increasing order, from L3 to H3. A terminal can only be scheduled in blocks with a coding rate smaller than or equal to the one it reported.
+
+Whenever a terminal's packets are being scheduled, the GS tries to empty its queue before proceeding to the next one; if a packet cannot be scheduled in the current time slot it waits in the queue. The terminals with higher coding rate have priority over the others (MaxCR policy); ties are broken randomly.

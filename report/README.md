@@ -9,4 +9,4 @@ typst compile main.typ   # build main.pdf
 typst watch main.typ     # rebuild on every change
 ```
 
-The text is in `chapters/`, diagrams are in `figures/`, images are in `assets/`.
+The text is in `chapters/`, diagrams are in `figures/`, tables are in `tables/`, images are in `assets/`.

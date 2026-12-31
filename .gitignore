@@ -68,3 +68,6 @@ vgcore.*
 .gdb_history
 .DS_Store
 Thumbs.db
+
+# Compiled report (regenerate with "typst compile main.typ")
+/report/main.pdf
