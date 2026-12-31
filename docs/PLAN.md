@@ -55,6 +55,7 @@ Metrics: λ_X (main), E[R] against load, λ*, aggregate throughput, per-terminal
 
 **2. Binomial CR (after the uniform study).** Focus on per-terminal behaviour and fairness. Metrics **[open]**; candidates: per-terminal and worst-terminal throughput, Lorenz curve and its gap, delivered fraction, per-terminal response time.
 - CR level ~ Bin(6, p_i), with a different p_i per terminal, evenly spaced: p_i = p_min + (i + 0.5)(p_max - p_min)/N, i = 0..N-1. The average channel is then the same for every N.
+- **[proposed]** p_min = 0.2 and p_max = 0.8, the values now in `omnetpp.ini`. They are symmetric around 0.5, so the average CR level is 3 (R), as in the uniform scenario. With N = 10 the mean level goes from 1.38 to 4.62.
 
 ## Factors (uniform study)
 - **M:** every value from 1 to 18. Every packet fits at any CR for M <= 4; above 18 the largest could never be sent.
@@ -110,4 +111,4 @@ Best M, with the load it sustains as a percentage of B(N):
 - [ ] Choose between bisection and saturation to find λ*.
 - [ ] Approve the load levels. The full grid is large (18 M x 11 N x 19 loads = 3762 configurations, times the replications): run a pilot first to reduce it.
 - [ ] Random numbers: separate streams for arrivals, sizes, CRs and ties, per terminal where it applies, and the same seeds for every M, so that values of M are compared on the same input.
-- [ ] Binomial, after the uniform study: metrics, p_min and p_max, and whether the objective also applies (E[R] <= X for every terminal, or on average?).
+- [ ] Binomial, after the uniform study: metrics, approval of p_min = 0.2 and p_max = 0.8, and whether the objective also applies (E[R] <= X for every terminal, or on average?).
