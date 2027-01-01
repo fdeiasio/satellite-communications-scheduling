@@ -1,2 +1,2 @@
-= Fit Policy
+= Fit Policy <app:fit-policy>
 
