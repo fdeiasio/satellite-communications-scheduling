@@ -67,7 +67,7 @@ When all the reports have arrived, the scheduler composes the frame as in @alg:f
         capacity = floor(frame bytes at the coding rate of t / M)
         while the queue of t is not empty:
             p = first packet in the queue of t
-            b = first block of t with enough free bytes for p
+            b = first block for t with enough free bytes for p
             if there is no such block:
                 if p is larger than capacity, or M blocks are in use:
                     break      // p and the packets behind it wait
