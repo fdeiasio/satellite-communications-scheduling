@@ -32,8 +32,10 @@ void PacketScheduler::handleMessage(cMessage *msg)
 {
     if (msg->arrivedOn("fromGenerator"))
         receivePacket(check_and_cast<DataPacket *>(msg));
-    else
+    else if (msg->arrivedOn("fromSatellite"))
         receiveReport(check_and_cast<CodingRateReport *>(msg));
+    else
+        throw cRuntimeError("Unexpected message %s on gate %s", msg->getName(), msg->getArrivalGate()->getFullName());
 }
 
 void PacketScheduler::receivePacket(DataPacket *packet)
