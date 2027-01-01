@@ -12,7 +12,7 @@ network SatelliteNetwork
     submodules:
         groundStation: GroundStation
         {
-        	numGenerators = parent.numTerminals;
+            numGenerators = parent.numTerminals;
         };
         satellite: Satellite;
         terminal[numTerminals]: Terminal;
@@ -22,7 +22,7 @@ network SatelliteNetwork
         satellite.toGround --> groundStation.in;
         for i = 0..numTerminals-1
         {
-        	satellite.toTerminal++ --> terminal[i].in;
-        	terminal[i].out --> satellite.fromTerminal++;
+            satellite.toTerminal++ --> terminal[i].in;
+            terminal[i].out --> satellite.fromTerminal++;
         }
 }

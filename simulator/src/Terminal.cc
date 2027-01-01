@@ -12,7 +12,7 @@ void Terminal::initialize()
     codingRateSignal = registerSignal("codingRate");
     responseTimeSignal = registerSignal("responseTime");
     receivedBytesSignal = registerSignal("receivedBytes");
-    receivedBlocksSignal = registerSignal("receivedBlocks");   
+    receivedBlocksSignal = registerSignal("receivedBlocks");
 
     slotTimer = new cMessage("slotTimer");
     scheduleAfter(slotDuration, slotTimer);

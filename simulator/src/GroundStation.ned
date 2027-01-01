@@ -10,17 +10,17 @@ module GroundStation
 
     gates:
         input in;
-	    output out;
+        output out;
 
-	submodules:
-	    packetScheduler: PacketScheduler;
-	    packetGenerator[numGenerators]: PacketGenerator;
+    submodules:
+        packetScheduler: PacketScheduler;
+        packetGenerator[numGenerators]: PacketGenerator;
 
-	connections:
-	    in --> packetScheduler.fromSatellite;
-	    packetScheduler.toSatellite --> out;
-	    for i = 0..numGenerators-1
-	    {
-	    	packetGenerator[i].out --> packetScheduler.fromGenerator++;
-	    }
+    connections:
+        in --> packetScheduler.fromSatellite;
+        packetScheduler.toSatellite --> out;
+        for i = 0..numGenerators-1
+        {
+            packetGenerator[i].out --> packetScheduler.fromGenerator++;
+        }
 }
