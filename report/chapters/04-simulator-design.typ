@@ -6,12 +6,12 @@ This chapter describes modules and messages of the simulation, events that take 
 
 == Modules
 
-@fig:simulator-modules shows the modules of the network and their connections, and @tab:modules lists their behaviours. The GS is a compound module: it contains one packet generator for each terminal and the scheduler. All the other modules are simple modules.
-
 #figure(
   include "../figures/simulator-modules.typ",
   caption: [Modules of the simulator and their connections],
 ) <fig:simulator-modules>
+
+@fig:simulator-modules shows the modules of the network and their connections, and @tab:modules lists their behaviours. The GS is a compound module: it contains one packet generator for each terminal and the scheduler. All the other modules are simple modules.
 
 #figure(
   include "../tables/modules.typ",
@@ -37,16 +37,15 @@ A `DataPacket` never leaves the GS: when a packet is scheduled, it is removed fr
 
 The simulation is driven by two timers (implemented as self-messages). The first one belongs to the packet generators: when it expires, the generator sends a new packet to the scheduler (which enqueues it) and schedules the next arrival after an exponential time. The second one belongs to the terminals and expires every 80 ms, at the beginning of each slot.
 
+#figure(
+  include "../figures/slot-sequence.typ",
+  caption: [Events in a slot, for a generic terminal],
+) <fig:slot-sequence>
+
 The latter triggers the sequence of events in @fig:slot-sequence:
 + Each terminal draws its coding rate and reports it to the GS.
 + When the scheduler has received the reports of all the $N$ terminals, it composes the frame and sends it to the satellite.
 + The satellite sends a copy of the frame to every terminal, which records the statistics on the packets it receives.
-
-#figure(
-  include "../figures/slot-sequence.typ",
-  caption: [Events in a slot, for a generic terminal],
-  placement: auto,
-) <fig:slot-sequence>
 
 The scheduler does not need a timer of its own: it is triggered by the arrival of the last of the $N$ coding rate reports. This guarantees that a frame is never composed with incomplete information, whatever the order in which the reports arrive.
 
@@ -57,24 +56,9 @@ As the model has no transmission or propagation delays, all these events take pl
 When all the reports have arrived, the scheduler composes the frame as in @alg:frame-composition.
 
 #figure(
+  include "../figures/frame-composition.typ",
   kind: "algorithm",
   supplement: [Algorithm],
-  align(left, block(stroke: 0.5pt, inset: 10pt, width: 100%)[
-    ```
-    shuffle the terminals
-    sort them by decreasing coding rate (stable sort)
-    for each terminal t, in this order:
-        capacity = floor(frame bytes at the coding rate of t / M)
-        while the queue of t is not empty:
-            p = first packet in the queue of t
-            b = first block for t with enough free bytes for p
-            if there is no such block:
-                if p is larger than capacity, or M blocks are in use:
-                    break      // p and the packets behind it wait
-                b = new block for t, with capacity free bytes
-            move p from the queue to b
-    ```
-  ]),
   caption: [Composition of a frame],
 ) <alg:frame-composition>
 
@@ -97,12 +81,12 @@ The seeds assigned by #box[OMNeT++] also depend on the total number of streams. 
 
 == Collected statistics
 
-Statistics are collected through the signal mechanism of #box[OMNeT++]: a module emits a value when an event occurs, and the way it is recorded is declared in the NED file. @tab:statistics lists the recorded quantities.
-
 #figure(
   include "../tables/statistics.typ",
   caption: [Statistics recorded by the simulator],
 ) <tab:statistics>
+
+Statistics are collected through the signal mechanism of #box[OMNeT++]: a module emits a value when an event occurs, and the way it is recorded is declared in the NED file. @tab:statistics lists the recorded quantities.
 
 The response time of a packet is the difference between the time at which its terminal receives the frame and the arrival time of the packet at the GS.
 

@@ -27,10 +27,10 @@
 
   edge(<g1>, <sched>, "->"),
   edge(<gn>, <sched>, "->"),
-  edge(<sched>, <sat>, "->", shift: 3pt),
-  edge(<sat>, <sched>, "->", shift: 3pt),
-  edge(<sat>, <t1>, "->", shift: 3pt),
-  edge(<t1>, <sat>, "->", shift: 3pt),
-  edge(<sat>, <tn>, "->", shift: 3pt),
-  edge(<tn>, <sat>, "->", shift: 3pt),
+  edge(<sched>, <sat>, "->", shift: 5pt),
+  edge(<sat>, <sched>, "-->", shift: 5pt),
+  edge(<sat>, <t1>, "->", shift: 5pt),
+  edge(<t1>, <sat>, "-->", shift: 5pt),
+  edge(<sat>, <tn>, "->", shift: 5pt),
+  edge(<tn>, <sat>, "-->", shift: 5pt),
 )

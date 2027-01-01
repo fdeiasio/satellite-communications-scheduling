@@ -4,6 +4,10 @@
 #set par(justify: true)
 #set heading(numbering: "1.1")
 #show heading: set block(above: 1.6em, below: 1em)
+
+#show figure: set block(above: 1.6em, below: 1.6em)
+#show heading.where(level: 1): it => [#pagebreak(weak: true)#it]
+
 #show title: set text(size: 21pt)
 
 #align(center)[
