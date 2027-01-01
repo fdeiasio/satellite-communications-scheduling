@@ -6,6 +6,7 @@
   [Slot duration], [Fixed at 80 ms], [Parameter],
   [$C("CR")$], [Frame capacity in bytes for each coding rate ], [Parameter],
   [$S_"min", S_"max"$], [Minimum and maximum packet size ], [Parameter],
+  [$p_"min", p_"max"$], [Range of the probabilities $p_i$ (binomial scenario only)], [Parameter],
   [Fit policy], [First fit across open blocks of the same terminal ], [Parameter],
   [$N$], [Number of terminals], [Factor],
   [$M$], [Number of blocks per frame], [Factor],
