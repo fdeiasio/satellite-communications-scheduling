@@ -58,7 +58,7 @@ class Frame:
         worstFit: int = -1
 
         for i in range(self.m):
-            if self.u[i] + value <= self.s:
+            if self.u[i] > 0 and self.u[i] + value <= self.s:
                 fit: int = self.s - self.u[i] - value
                 if fit > worstFit:
                     worstFit = fit
@@ -67,7 +67,7 @@ class Frame:
         if index != -1:
             self.u[index] += value
             return True
-        return False
+        return self.firstFit(value)
 
     def insert(self, n: int, fitPolicy: str) -> bool:
         if fitPolicy == "first":

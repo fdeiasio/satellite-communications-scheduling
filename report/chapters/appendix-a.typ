@@ -24,12 +24,17 @@ shown in @fig:fit-policy.
 
 #figure(
   include "../figures/fit-policy.typ",
-  caption: [Mean frame utilization for $M = 1, 3, 6, 12, 18$ over 100,000
+  caption: [Mean frame utilization for $M = 1, 3, 6, 9, 12, 18$ over 100,000
   simulations; error bars show 99% confidence intervals],
 ) <fig:fit-policy>
 
-As shown, Worst Fit is clearly the least efficient out of all of them. First Fit
+As shown, Worst Fit is clearly the least efficient for
+intermediate values of $M$. First Fit
 and Best Fit are comparable, with the latter having a slight edge. The policy that
 has been chosen in the end is First Fit due to it being simpler to implement and
-because the edge isn't meaningful enough to consider (it's usually less than
-0.1%).
+because the edge isn't meaningful enough to consider (at most 1 percentage point,
+for $M = 9$).
+
+The drop from $M = 12$ onwards does not depend on the policy: the blocks become
+smaller than the largest packets (188 bytes for $M = 12$), and the frame is closed
+at the first packet that does not fit.
