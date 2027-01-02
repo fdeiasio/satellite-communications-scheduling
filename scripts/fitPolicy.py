@@ -1,14 +1,16 @@
-import math
 import random
+import statistics
 
-NUM_SIMULATIONS = 100000
+SEED = 42
+NUM_SIMULATIONS = 100_000
 
-MAX_PACKET_SIZE = 40.0;
-MIN_PACKET_SIZE = 201.0;
+MIN_PACKET_SIZE = 40
+MAX_PACKET_SIZE = 200
 
-BIN_SIZE: int  = 2260
-M : list[int] = [i for i in range(1, 18)]
-POLICIES: list[str] = ["firstFit", "bestFit", "worstFit"]
+BIN_SIZE = 2260
+M_VALUES = range(1, 19)
+POLICIES = ("firstFit", "bestFit", "worstFit")
+
 
 class Frame:
     m: int
@@ -18,51 +20,45 @@ class Frame:
     def __init__(self, m: int) -> None:
         self.m = m
         self.u = [0] * m
-        self.s = math.floor(BIN_SIZE / m)
+        self.s = BIN_SIZE // m
 
-    def firstFit(self, value) -> bool:
+    def firstFit(self, value: int) -> bool:
         for i in range(self.m):
             if self.u[i] + value <= self.s:
                 self.u[i] += value
                 return True
-
         return False
 
-    def bestFit(self, value) -> bool:
-        index: int   = -1
+    def bestFit(self, value: int) -> bool:
+        index: int = -1
         bestFit: int = self.s
 
         for i in range(self.m):
             if self.u[i] + value <= self.s:
                 fit: int = self.s - self.u[i] - value
-                if fit <= bestFit:
-                    bestFit = fit;
-                    index = i;
+                if fit < bestFit:
+                    bestFit = fit
+                    index = i
 
         if index != -1:
             self.u[index] += value
             return True
-
         return False
 
-    def worstFit(self, value) -> bool:
-        index: int    = -1
+    def worstFit(self, value: int) -> bool:
+        index: int = -1
         worstFit: int = -1
 
         for i in range(self.m):
-            if (self.u[i] == 0) & (index != -1):
-                continue
-
             if self.u[i] + value <= self.s:
                 fit: int = self.s - self.u[i] - value
                 if fit > worstFit:
-                    worstFit = fit;
-                    index = i;
+                    worstFit = fit
+                    index = i
 
         if index != -1:
             self.u[index] += value
             return True
-
         return False
 
     def insert(self, n: int, fitPolicy: str) -> bool:
@@ -73,40 +69,41 @@ class Frame:
         elif fitPolicy == "worstFit":
             return self.worstFit(n)
         else:
-            return False
+            raise ValueError(f"unknown fit policy: {fitPolicy!r}")
 
     def utilization(self) -> float:
         return sum(self.u) / (self.m * self.s)
 
-    def __repr__(self) -> str:
-        return "".join([
-            f"bin {i}: {self.u[i]} / {self.s}\n" for i in range(self.m)
-        ])
 
 def simulate(fitPolicy: str, m: int) -> list[float]:
+    rng = random.Random(SEED + m)
     res: list[float] = []
 
-    for i in range(NUM_SIMULATIONS):
-        f: Frame = Frame(m)
+    for _ in range(NUM_SIMULATIONS):
+        f = Frame(m)
 
-        while(True):
-            n: int = math.floor(random.uniform(MIN_PACKET_SIZE, MAX_PACKET_SIZE))
-            if f.insert(n, fitPolicy) == False: break
+        while f.insert(rng.randint(MIN_PACKET_SIZE, MAX_PACKET_SIZE), fitPolicy):
+            pass
 
         res.append(f.utilization())
 
     return res
 
-def main():
-    for m in M:
-        print("M = ", m)
-        res: list[float] = simulate("firstFit", m)
-        print("firstFit: ", sum(res)/len(res))
-        res: list[float] = simulate("bestFit", m)
-        print("bestFit:  ", sum(res)/len(res))
-        res: list[float] = simulate("worstFit", m)
-        print("worstFit: ", sum(res)/len(res))
-        print()
+
+def meanStddev(samples: list[float]) -> tuple[float, float]:
+    return statistics.fmean(samples), statistics.stdev(samples)
+
+
+def main() -> None:
+    print("M |      firstFit |       bestFit |      worstFit")
+    print("  |   mean    std |   mean    std |   mean    std")
+
+    for m in M_VALUES:
+        parts = [str(m)]
+        for policy in POLICIES:
+            mean, sd = meanStddev(simulate(policy, m))
+            parts.append(f"{mean:6.4f} {sd:6.4f}")
+        print(" | ".join(parts))
 
 if __name__ == "__main__":
     main()
