@@ -1,16 +1,19 @@
+import argparse
+import math
 import random
 import statistics
 
 SEED = 42
 NUM_SIMULATIONS = 100_000
+CONFIDENCE_LEVEL = 0.99
+T_CRITICAL = 2.575878470400052
 
 MIN_PACKET_SIZE = 40
 MAX_PACKET_SIZE = 200
 
 BIN_SIZE = 2260
 M_VALUES = range(1, 19)
-POLICIES = ("firstFit", "bestFit", "worstFit")
-
+POLICIES = {"first", "worst","best",}
 
 class Frame:
     m: int
@@ -62,11 +65,11 @@ class Frame:
         return False
 
     def insert(self, n: int, fitPolicy: str) -> bool:
-        if fitPolicy == "firstFit":
+        if fitPolicy == "first":
             return self.firstFit(n)
-        elif fitPolicy == "bestFit":
+        elif fitPolicy == "best":
             return self.bestFit(n)
-        elif fitPolicy == "worstFit":
+        elif fitPolicy == "worst":
             return self.worstFit(n)
         else:
             raise ValueError(f"unknown fit policy: {fitPolicy!r}")
@@ -90,20 +93,32 @@ def simulate(fitPolicy: str, m: int) -> list[float]:
     return res
 
 
-def meanStddev(samples: list[float]) -> tuple[float, float]:
-    return statistics.fmean(samples), statistics.stdev(samples)
+def mean(samples: list[float]) -> float:
+    return statistics.fmean(samples)
+
+
+def stddev(samples: list[float]) -> float:
+    return statistics.stdev(samples)
+
+
+def margin(sd: float, n: int) -> float:
+    return T_CRITICAL * sd / math.sqrt(n)
 
 
 def main() -> None:
-    print("M |      firstFit |       bestFit |      worstFit")
-    print("  |   mean    std |   mean    std |   mean    std")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("-p", "--policy", choices=POLICIES, required=True)
+    args = parser.parse_args()
+
+    print(f"   |   mean | stddev | {CONFIDENCE_LEVEL:.0%} CI")
 
     for m in M_VALUES:
-        parts = [str(m)]
-        for policy in POLICIES:
-            mean, sd = meanStddev(simulate(policy, m))
-            parts.append(f"{mean:6.4f} {sd:6.4f}")
-        print(" | ".join(parts))
+        samples = simulate(args.policy, m)
+        meanValue = mean(samples)
+        sd = stddev(samples)
+        ciMargin = margin(sd, len(samples))
+        print(f"{m:>2} | {meanValue:6.4f} | {sd:6.4f} | +- {ciMargin:6.4f}")
+
 
 if __name__ == "__main__":
     main()
