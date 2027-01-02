@@ -13,7 +13,12 @@ MAX_PACKET_SIZE = 200
 
 BIN_SIZE = 2260
 M_VALUES = range(1, 19)
-POLICIES = {"first", "worst","best",}
+POLICIES = {
+    "first",
+    "worst",
+    "best",
+}
+
 
 class Frame:
     m: int
